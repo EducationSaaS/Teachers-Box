@@ -58,7 +58,7 @@
       const cls = document.getElementById('cls').value;
       const sub = document.getElementById('sub').value;
       document.getElementById('title').textContent = cls + ' - ' + sub;
-      document.getElementById('list').innerHTML = questions[sub]
+           document.getElementById('list').innerHTML = (questions[cls + ' ' + sub] || questions[sub])
         .map(q => '<label><input type="checkbox"><span>' + q + '</span><input type="number" value="1" min="0"></label>')
         .join('');
       addMarks();
