@@ -10,12 +10,15 @@
     section { max-width:700px; margin:auto; padding:30px 20px; text-align:center; }
     select, input[type=text] { padding:10px; margin:4px; }
     .btn { background:#4f46e5; color:#fff; padding:12px 24px; border:0; border-radius:8px; cursor:pointer; }
-    #list label { display:block; text-align:left; background:#fff; padding:10px; margin:8px 0; border-radius:8px; }
+    #list label { display:flex; gap:10px; text-align:left; background:#fff; padding:10px; margin:8px 0; border-radius:8px; }
+    #list span { flex:1; }
+    #list input[type=number] { width:50px; }
     footer { text-align:center; padding:24px; background:#1f2340; color:#fff; }
     @media print {
-      nav, footer, .no-print, #list input { display:none; }
+      nav, footer, .no-print, #list input[type=checkbox] { display:none; }
       body { background:#fff; }
       #list label:not(:has(input:checked)) { display:none; }
+      #list input[type=number] { border:0; }
     }
   </style>
 </head>
@@ -42,7 +45,8 @@
 
     <h2 id="school"></h2>
     <h3 id="title"></h3>
-    <div id="list"></div>
+    <h4>মোট নম্বর: <span id="total">0</span></h4>
+    <div id="list" oninput="addMarks()"></div>
     <button class="btn no-print" onclick="window.print()">প্রিন্ট / PDF</button>
   </section>
 
@@ -55,8 +59,19 @@
       const sub = document.getElementById('sub').value;
       document.getElementById('title').textContent = cls + ' - ' + sub;
       document.getElementById('list').innerHTML = questions[sub]
-        .map(q => '<label><input type="checkbox"> ' + q + '</label>')
+        .map(q => '<label><input type="checkbox"><span>' + q + '</span><input type="number" value="1" min="0"></label>')
         .join('');
+      addMarks();
+    }
+
+    function addMarks() {
+      let total = 0;
+      document.querySelectorAll('#list label').forEach(row => {
+        if (row.querySelector('[type=checkbox]').checked) {
+          total += Number(row.querySelector('[type=number]').value);
+        }
+      });
+      document.getElementById('total').textContent = total;
     }
   </script>
 </body>
