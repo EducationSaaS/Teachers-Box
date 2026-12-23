@@ -9,69 +9,45 @@
     nav { display:flex; flex-wrap:wrap; justify-content:space-between; padding:16px 24px; background:#fff; }
     nav a { margin-left:16px; color:#1f2340; text-decoration:none; }
     section { max-width:900px; margin:auto; padding:40px 20px; text-align:center; }
-    .btn { display:inline-block; background:#4f46e5; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; }
+    select { padding:10px; margin:4px; }
+    .btn { display:inline-block; background:#4f46e5; color:#fff; padding:12px 24px; border:0; border-radius:8px; text-decoration:none; cursor:pointer; }
     .grid { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
     .card { background:#fff; border-radius:12px; padding:20px; width:220px; }
     footer { text-align:center; padding:24px; background:#1f2340; color:#fff; }
   </style>
 </head>
-<body><script>
-  const questions = {
-    'বাংলা': ['বিশেষ্য পদ কাকে বলে?', '"সূর্য" শব্দের দুটি সমার্থক শব্দ লেখো।'],
-    'গণিত': ['১২ × ৮ = কত?', '২০০ টাকার ১০% কত টাকা?'],
-    'বিজ্ঞান': ['পানির রাসায়নিক সংকেত কী?', 'উদ্ভিদ কীভাবে খাদ্য তৈরি করে?']
-  };
-
-  const out = document.getElementById('out');
-  out.previousElementSibling.onclick = function () {
-    const cls = document.getElementById('cls').value;
-    const sub = document.getElementById('sub').value;
-    out.innerHTML = '<b>' + cls + ' - ' + sub + '</b><br>' + questions[sub].join('<br>');
-  };
-</script>
+<body>
   <nav>
     <strong>📦 Teachers Box</strong>
-    <div><a href="#steps">কীভাবে কাজ করে</a><a href="#price">প্যাকেজ</a></div>
+    <div><a href="#try">চেষ্টা করুন</a><a href="#steps">কীভাবে কাজ করে</a><a href="#price">প্যাকেজ</a></div>
   </nav>
 
   <section>
     <h1>পরীক্ষার প্রশ্ন সাজান সহজে</h1>
-    <p>শ্রেণি, বিষয় আর অধ্যায় বেছে নিজের প্রশ্নপত্র তৈরি করুন।</p>
-    <a class="btn" href="#steps">শুরু করুন</a>
+    <p>শ্রেণি আর বিষয় বেছে নিজের প্রশ্নপত্র তৈরি করুন।</p>
+    <a class="btn" href="#try">শুরু করুন</a>
   </section>
-<section>
-  <h2>এখানেই চেষ্টা করুন</h2>
-  <select id="cls">
-    <option>ষষ্ঠ শ্রেণি</option>
-    <option>সপ্তম শ্রেণি</option>
-    <option>অষ্টম শ্রেণি</option>
-  </select>
-  <select id="sub">
-    <option>বাংলা</option>
-    <option>গণিত</option>
-    <option>বিজ্ঞান</option>
-  </select>
-  <button class="btn" onclick="document.getElementById('out').textContent = 'আপনি বেছেছেন: ' + document.getElementById('cls').value + ', ' + document.getElementById('sub').value">দেখুন</button>
-  <p id="out"></p>
-</section><section>
-  <h2>এখানেই চেষ্টা করুন</h2>
-  <select id="cls">
-    <option>ষষ্ঠ শ্রেণি</option>
-    <option>সপ্তম শ্রেণি</option>
-    <option>অষ্টম শ্রেণি</option>
-  </select>
-  <select id="sub">
-    <option>বাংলা</option>
-    <option>গণিত</option>
-    <option>বিজ্ঞান</option>
-  </select>
-  <button class="btn" onclick="document.getElementById('out').textContent = 'আপনি বেছেছেন: ' + document.getElementById('cls').value + ', ' + document.getElementById('sub').value">দেখুন</button>
-  <p id="out"></p>
-</section>
+
+  <section id="try">
+    <h2>এখানেই চেষ্টা করুন</h2>
+    <select id="cls">
+      <option>ষষ্ঠ শ্রেণি</option>
+      <option>সপ্তম শ্রেণি</option>
+      <option>অষ্টম শ্রেণি</option>
+    </select>
+    <select id="sub">
+      <option>বাংলা</option>
+      <option>গণিত</option>
+      <option>বিজ্ঞান</option>
+    </select>
+    <button class="btn" onclick="showQuestions()">দেখুন</button>
+    <p id="out"></p>
+  </section>
+
   <section id="steps">
     <h2>তিন ধাপে প্রশ্নপত্র</h2>
     <div class="grid">
-      <div class="card"><h3>১. বাছাই</h3><p>শ্রেণি ও অধ্যায় ঠিক করুন।</p></div>
+      <div class="card"><h3>১. বাছাই</h3><p>শ্রেণি ও বিষয় ঠিক করুন।</p></div>
       <div class="card"><h3>২. টিক দিন</h3><p>পছন্দের প্রশ্ন নিন।</p></div>
       <div class="card"><h3>৩. প্রিন্ট</h3><p>কাগজে বা PDF করে নিন।</p></div>
     </div>
@@ -86,5 +62,20 @@
   </section>
 
   <footer>© 2026 Teachers Box</footer>
+
+  <script>
+    const questions = {
+      'বাংলা': ['বিশেষ্য পদ কাকে বলে?', 'সূর্য শব্দের দুটি সমার্থক শব্দ লেখো।'],
+      'গণিত': ['১২ × ৮ = কত?', '২০০ টাকার ১০% কত টাকা?'],
+      'বিজ্ঞান': ['পানির রাসায়নিক সংকেত কী?', 'উদ্ভিদ কীভাবে খাদ্য তৈরি করে?']
+    };
+
+    function showQuestions() {
+      const cls = document.getElementById('cls').value;
+      const sub = document.getElementById('sub').value;
+      document.getElementById('out').innerHTML =
+        '<b>' + cls + ' - ' + sub + '</b><br>' + questions[sub].join('<br>');
+    }
+  </script>
 </body>
 </html>
