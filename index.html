@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Teachers Box</title>
   <style>
+        #list { counter-reset: q; }
+    #list label::before { counter-increment: q; content: counter(q, bengali) "."; }
     body { margin:0; font-family:sans-serif; background:#f7f7fb; color:#1f2340; line-height:1.6; }
     nav { padding:16px 24px; background:#fff; }
     section { max-width:700px; margin:auto; padding:30px 20px; text-align:center; }
