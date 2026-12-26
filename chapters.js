@@ -1,76 +1,44 @@
-const NINE = 'নবম-দশম শ্রেণি';
-const names = ['বাস্তব সংখ্যা', 'সেট ও ফাংশন', 'বীজগাণিতিক রাশি', 'সূচক ও লগারিদম', 'এক চলকবিশিষ্ট সমীকরণ', 'রেখা, কোণ ও ত্রিভুজ', 'ব্যবহারিক জ্যামিতি', 'বৃত্ত', 'ত্রিকোণমিতিক অনুপাত', 'দূরত্ব ও উচ্চতা', 'বীজগাণিতিক অনুপাত ও সমানুপাত', 'দুই চলকবিশিষ্ট সরল সহসমীকরণ', 'সসীম ধারা', 'অনুপাত, সদৃশতা ও প্রতিসমতা', 'ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য', 'পরিমিতি', 'পরিসংখ্যান'];
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'বাংলা', key = C + ' ' + S;
+  const prose = [['সততার পুরস্কার','মুহম্মদ শহীদুল্লাহ'],['মিনু','বনফুল'],['নীল নদ আর পিরামিডের দেশ','সৈয়দ মুজতবা আলী'],['তোলপাড়','শওকত ওসমান'],['আকাশ','আবদুল্লাহ আল-মুতী'],['মাদার তেরেসা','সন্‌জীদা খাতুন'],['আমাদের লোকশিল্প','কামরুল হাসান'],['কত কাল ধরে','আনিসুজ্জামান'],['কার্টুন, ব্যঙ্গচিত্র ও পোস্টারের ভাষা','সংকলিত']];
+  const poems = [['জন্মভূমি','রবীন্দ্রনাথ ঠাকুর'],['সুখ','কামিনী রায়'],['মানুষ জাতি','সত্যেন্দ্রনাথ দত্ত'],['ঝিঙে ফুল','কাজী নজরুল ইসলাম'],['আসমানি','জসীমউদ্‌দীন'],['চিঠি বিলি','রোকনুজ্জামান খান'],['বাঁচতে দাও','শামসুর রাহমান'],['পাখির কাছে ফুলের কাছে','আল মাহমুদ'],['ফাগুন মাস','হুমায়ুন আজাদ']];
 
-const chapterQ = {
-  1: ['মূলদ সংখ্যা কাকে বলে?', '√২ মূলদ নাকি অমূলদ?', '০.৫ কে ভগ্নাংশে প্রকাশ করো।'],
-  2: ['A = {1, 2, 3} এবং B = {3, 4} হলে A ∩ B নির্ণয় করো।', 'f(x) = 2x + 3 হলে f(4) এর মান কত?', 'ফাঁকা সেট কাকে বলে?'],
-  6: ['ত্রিভুজের তিন কোণের সমষ্টি কত?', 'সমদ্বিবাহু ত্রিভুজ কাকে বলে?', 'পূরক কোণ কাকে বলে?']
-};
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'background:#1f2340;color:#fff;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
 
-const cls = document.getElementById('cls');
-const sub = document.getElementById('sub');
-if (![...cls.options].some(o => o.value === NINE)) cls.add(new Option(NINE));
+  function group(label, list, color) {
+    wrap.insertAdjacentHTML('beforeend', '<h3>' + label + '</h3>');
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px';
+    wrap.appendChild(grid);
+    list.forEach(([name, writer], i) => {
+      const q = writer === 'সংকলিত' ? '“' + name + '” পাঠটি কোন ধরনের রচনা: মৌলিক না সংকলিত?' : '“' + name + '” কার লেখা?';
+      if (typeof explain !== 'undefined') explain[q] = [writer, 'চারুপাঠের সূচিপত্রে এভাবেই উল্লেখ আছে।'];
+      const b = document.createElement('button');
+      b.style.cssText = 'min-height:100px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:' + color;
+      b.textContent = (i + 1).toLocaleString('bn-BD') + '. ' + name;
+      b.onclick = () => {
+        const old = questions[key];
+        c.value = C;
+        s.value = S;
+        questions[key] = [q];
+        showQuestions();
+        questions[key] = old;
+        document.getElementById('title').textContent = C + ' চারুপাঠ: ' + name;
+      };
+      grid.appendChild(b);
+    });
+  }
+  group('গদ্য', prose, '#4f46e5');
+  group('কবিতা', poems, '#7c3aed');
 
-document.head.insertAdjacentHTML('beforeend', `<style>
-  .chapters { display:none; grid-template-columns:repeat(auto-fill,minmax(105px,1fr)); gap:10px; background:#1f2340; padding:16px; border-radius:18px; margin:16px 0; }
-  .chapters button { display:flex; flex-direction:column; justify-content:flex-end; text-align:left; min-height:125px; padding:10px; border:0; border-bottom:6px solid #0003; border-radius:10px; font:inherit; font-size:13px; line-height:1.4; cursor:pointer; }
-  .chapters b { font-size:24px; }
-  .chapters button.on { outline:3px solid #fff; }
-</style>`);
-
-const box = document.createElement('div');
-box.className = 'chapters no-print';
-document.getElementById('school').before(box);
-
-names.forEach((name, i) => {
-  const n = (i + 1).toLocaleString('bn-BD');
-  const [bg, fg] = i < 5 ? ['#4f46e5', '#fff'] : i < 9 ? ['#7c3aed', '#fff'] : i < 13 ? ['#fbbf24', '#1f2340'] : ['#eef2ff', '#1f2340'];
-  const b = document.createElement('button');
-  b.style.background = bg;
-  b.style.color = fg;
-  b.innerHTML = '<b>' + n + '</b>অধ্যায় ' + n + ': ' + name;
-  b.onclick = () => {
-    box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-    questions[NINE + ' গণিত'] = chapterQ[i + 1] || [];
-    showQuestions();
-    document.getElementById('title').textContent = NINE + ' গণিত: ' + name + (chapterQ[i + 1] ? '' : ' (প্রশ্ন শীঘ্রই আসছে)');
-  };
-  box.appendChild(b);
-});
-
-function toggleChapters() {
-  box.style.display = cls.value === NINE && sub.value === 'গণিত' ? 'grid' : 'none';
-}
-cls.addEventListener('change', toggleChapters);
-sub.addEventListener('change', toggleChapters);
-cls.value = NINE;
-sub.value = 'গণিত';
-toggleChapters();
-const m9 = {
-1:[['০.৭৭৭... কে সাধারণ ভগ্নাংশে প্রকাশ করো।','৭/৯','x = ০.৭৭৭... হলে ১০x - x = ৭।'],['√৭ মূলদ নাকি অমূলদ?','অমূলদ','৭ পূর্ণবর্গ সংখ্যা নয়।']],
-2:[['A = {২, ৪, ৬}, B = {৪, ৬, ৮} হলে A ∪ B কত?','{২, ৪, ৬, ৮}','দুই সেটের সব উপাদান একবার করে।'],['f(x) = x² - ৩ হলে f(৫) কত?','২২','২৫ - ৩ = ২২।']],
-3:[['a - b = ৩ এবং ab = ১০ হলে a² + b² কত?','২৯','(a - b)² + 2ab = ৯ + ২০।'],['x² + ৭x + ১২ কে উৎপাদকে বিশ্লেষণ করো।','(x + ৩)(x + ৪)','৩ + ৪ = ৭, ৩ × ৪ = ১২।']],
-4:[['৩ˣ = ৮১ হলে x কত?','৪','৩⁴ = ৮১।'],['log₅ ১২৫ এর মান কত?','৩','৫³ = ১২৫।']],
-5:[['৩x - ৪ = ২x + ৫ সমীকরণটি সমাধান করো।','x = ৯','৩x - ২x = ৫ + ৪।'],['x² - ৫x + ৬ = ০ সমাধান করো।','x = ২ বা ৩','(x - ২)(x - ৩) = ০।']],
-6:[['ত্রিভুজের দুটি কোণ ৫৫° ও ৬৫° হলে তৃতীয়টি কত?','৬০°','১৮০° - ১২০°।'],['সমদ্বিবাহু ত্রিভুজের শীর্ষকোণ ৮০° হলে ভূমি সংলগ্ন প্রতিটি কোণ কত?','৫০°','(১৮০° - ৮০°) ÷ ২।']],
-7:[['৩, ৪ ও ৮ সেমি বাহু দিয়ে ত্রিভুজ আঁকা যাবে কি?','না','৩ + ৪ < ৮।'],['সাধারণত একটি নির্দিষ্ট চতুর্ভুজ আঁকতে কয়টি স্বতন্ত্র উপাত্ত লাগে?','৫টি','চারটি বাহুতে আকৃতি নির্দিষ্ট হয় না, আরেকটি উপাত্ত লাগে।']],
-8:[['কেন্দ্রস্থ কোণ ১০০° হলে একই চাপের বৃত্তস্থ কোণ কত?','৫০°','বৃত্তস্থ কোণ কেন্দ্রস্থ কোণের অর্ধেক।'],['অর্ধবৃত্তস্থ কোণের মান কত?','৯০°','কেন্দ্রস্থ সরল কোণ ১৮০° এর অর্ধেক।']],
-9:[['sin ৩০° + cos ৬০° এর মান কত?','১','১/২ + ১/২।'],['θ সূক্ষ্মকোণ এবং tan θ = ১ হলে θ কত?','৪৫°','tan ৪৫° = ১।']],
-10:[['গাছের গোড়া থেকে ৩০√৩ মিটার দূরে শীর্ষের উন্নতি কোণ ৩০° হলে উচ্চতা কত?','৩০ মিটার','উচ্চতা = ৩০√৩ × tan ৩০°।'],['২০ মিটার উঁচু খুঁটির শীর্ষের উন্নতি কোণ ৪৫° হলে পাদদেশ থেকে দূরত্ব কত?','২০ মিটার','tan ৪৫° = ১।']],
-11:[['a : b = ২ : ৩ এবং b : c = ৪ : ৫ হলে a : b : c কত?','৮ : ১২ : ১৫','b কে ১২ করে মেলাতে হবে।'],['৪ ও ৯ এর ধনাত্মক মধ্য সমানুপাতী কত?','৬','√(৪ × ৯) = ৬।']],
-12:[['x + y = ১০ ও x - y = ৪ হলে x ও y কত?','x = ৭, y = ৩','যোগ করলে ২x = ১৪।'],['২x + y = ৫ ও ৪x + ২y = ১০ এর সমাধান কয়টি?','অসংখ্য','দ্বিতীয়টি প্রথমটির দ্বিগুণ।']],
-13:[['২, ৫, ৮, ... ধারার ১০ম পদ কত?','২৯','২ + ৯ × ৩।'],['১ থেকে ২০ পর্যন্ত স্বাভাবিক সংখ্যার যোগফল কত?','২১০','২০ × ২১ ÷ ২।']],
-14:[['দুটি সদৃশ ত্রিভুজের অনুরূপ বাহুর অনুপাত ২ : ৩ হলে ক্ষেত্রফলের অনুপাত কত?','৪ : ৯','বাহুর অনুপাতের বর্গ।'],['বর্গের প্রতিসাম্য রেখা কয়টি?','৪টি','২টি কর্ণ ও ২টি মধ্যরেখা।']],
-15:[['একই ভূমি ও সমান্তরাল রেখাযুগলের মধ্যে থাকা সামান্তরিকের ক্ষেত্রফল ৪০ বর্গ সেমি হলে ত্রিভুজের কত?','২০ বর্গ সেমি','ত্রিভুজ সামান্তরিকের অর্ধেক।'],['সমকোণী ত্রিভুজের লম্ব ৯ ও ভূমি ১২ সেমি হলে অতিভুজ কত?','১৫ সেমি','√(৮১ + ১৪৪)।']],
-16:[['ভূমি ১০ সেমি ও উচ্চতা ৬ সেমি হলে ত্রিভুজের ক্ষেত্রফল কত?','৩০ বর্গ সেমি','১/২ × ১০ × ৬।'],['ব্যাসার্ধ ৭ ও উচ্চতা ১০ সেমি হলে বেলনের আয়তন কত?','১৫৪০ ঘন সেমি (প্রায়)','২২/৭ × ৭² × ১০।']],
-17:[['৪, ৭, ৯, ১২, ১৫, ১৮ এর মধ্যক কত?','১০.৫','(৯ + ১২) ÷ ২।'],['৫, ৭, ৭, ৯, ৭, ৫ এর প্রচুরক কত?','৭','৭ সবচেয়ে বেশিবার আছে।']]
-};
-
-for (const n in m9) {
-  chapterQ[n] = (chapterQ[n] || []).concat(m9[n].map(([q, a, why]) => {
-    if (typeof explain !== 'undefined') explain[q] = [a, why];
-    return q;
-  }));
-}
-
+  function toggle() { wrap.style.display = c.value === C && s.value === S ? 'block' : 'none'; }
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  c.value = C;
+  s.value = S;
+  c.dispatchEvent(new Event('change'));
+})();
