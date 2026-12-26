@@ -1,98 +1,172 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teachers Box</title>
-  <style>
-        #list { counter-reset: q; }
-    #list label::before { counter-increment: q; content: counter(q, bengali) "."; }
-    body { margin:0; font-family:sans-serif; background:#f7f7fb; color:#1f2340; line-height:1.6; }
-    nav { padding:16px 24px; background:#fff; }
-    section { max-width:700px; margin:auto; padding:30px 20px; text-align:center; }
-    select, input[type=text] { padding:10px; margin:4px; }
-    .btn { background:#4f46e5; color:#fff; padding:12px 24px; border:0; border-radius:8px; cursor:pointer; }
-    #list label { display:flex; gap:10px; text-align:left; background:#fff; padding:10px; margin:8px 0; border-radius:8px; }
-    #list span { flex:1; }
-    #list input[type=number] { width:50px; }
-    footer { text-align:center; padding:24px; background:#1f2340; color:#fff; }
-    @media print {
-      nav, footer, .no-print, #list input[type=checkbox] { display:none; }
-      body { background:#fff; }
-      #list label:not(:has(input:checked)) { display:none; }
-      #list input[type=number] { border:0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teachers Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:'Hind Siliguri',sans-serif; background:#f7f7ff; color:#1f2340; line-height:1.7; }
+  nav { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:space-between; padding:14px 6%; background:#fff; box-shadow:0 2px 12px #0001; }
+  nav a { margin-right:16px; color:#1f2340; text-decoration:none; }
+  .hero { background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; padding:60px 20px; text-align:center; }
+  .hero h1 { font-size:clamp(28px,6vw,48px); margin:0; line-height:1.4; }
+  .hero .btn { background:#fff; color:#4f46e5; }
+  section { max-width:900px; margin:auto; padding:40px 20px; text-align:center; }
+  .btn { display:inline-block; background:#4f46e5; color:#fff; padding:12px 24px; margin:5px; border:0; border-radius:30px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid #e5e5f7; border-radius:16px; padding:22px; box-shadow:0 6px 20px #4f46e514; font:inherit; color:inherit; }
+  button.card { cursor:pointer; font-size:20px; font-weight:700; }
+  .card:hover { transform:translateY(-4px); transition:.2s; }
+  .paper { background:#fff; border-radius:18px; padding:24px; box-shadow:0 8px 30px #0001; margin-top:16px; }
+  select, input[type=text] { font:inherit; padding:10px; margin:4px; border:1px solid #ccd; border-radius:10px; }
+  #list { counter-reset:q; }
+  #list label { display:flex; gap:10px; text-align:left; border-bottom:1px solid #eee; padding:10px 0; }
+  #list label::before { counter-increment:q; content:counter(q, bengali) "."; }
+  #list span { flex:1; }
+  #list input[type=number] { width:50px; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  td, th { padding:12px; border-bottom:1px solid #eee; }
+  details { background:#fff; padding:14px; margin:8px 0; border-radius:12px; text-align:left; }
+  footer { text-align:center; padding:30px; background:#1f2340; color:#fff; }
+  @media print {
+    nav, footer, .no-print, #list input[type=checkbox] { display:none !important; }
+    body { background:#fff; }
+    .paper { box-shadow:none; padding:0; }
+    #list label:not(:has(input:checked)) { display:none; }
+    #list input[type=number] { border:0; }
+  }
+</style>
 </head>
 <body>
-  <nav><strong>📦 Teachers Box</strong></nav>
+<nav>
+  <strong>📦 Teachers Box</strong>
+  <div><a href="#make">প্রশ্ন তৈরি</a><a href="#how">কীভাবে</a><a href="#price">প্যাকেজ</a><a href="#faq">প্রশ্নোত্তর</a></div>
+</nav>
 
-  <section>
-    <div class="no-print">
-      <h1>পরীক্ষার প্রশ্ন সাজান সহজে</h1>
-      <input type="text" placeholder="প্রতিষ্ঠানের নাম" oninput="document.getElementById('school').textContent = this.value">
-      <br>
-      <select id="cls">
-        <option>ষষ্ঠ শ্রেণি</option>
-        <option>সপ্তম শ্রেণি</option>
-        <option>অষ্টম শ্রেণি</option>
-      </select>
-      <select id="sub">
-        <option>বাংলা</option>
-        <option>গণিত</option>
-        <option>বিজ্ঞান</option>
-      </select>
-      <button class="btn" onclick="showQuestions()">দেখুন</button>
-    </div>
+<div class="hero no-print">
+  <h1>প্রশ্নপত্র বানান<br>কয়েক মিনিটে</h1>
+  <p>প্রশ্ন বাছুন, নম্বর দিন, প্রিন্ট করুন। উত্তর ও ব্যাখ্যাও দেখুন।</p>
+  <a class="btn" href="#make">ফ্রিতে শুরু করুন</a>
+</div>
 
+<section class="no-print">
+  <h2>আপনার শ্রেণি বেছে নিন</h2>
+  <div class="grid">
+    <button class="card" onclick="pick('ষষ্ঠ শ্রেণি')">📘 ষষ্ঠ শ্রেণি</button>
+    <button class="card" onclick="pick('সপ্তম শ্রেণি')">📗 সপ্তম শ্রেণি</button>
+    <button class="card" onclick="pick('অষ্টম শ্রেণি')">📙 অষ্টম শ্রেণি</button>
+  </div>
+</section>
+
+<section id="make">
+  <div class="no-print">
+    <h2>প্রশ্নপত্র তৈরি করুন</h2>
+    <input type="text" placeholder="প্রতিষ্ঠানের নাম" oninput="document.getElementById('school').textContent = this.value">
+    <select id="cls"><option>ষষ্ঠ শ্রেণি</option><option>সপ্তম শ্রেণি</option><option>অষ্টম শ্রেণি</option></select>
+    <select id="sub"><option>বাংলা</option><option>গণিত</option><option>বিজ্ঞান</option></select>
+    <button class="btn" onclick="showQuestions()">দেখুন</button>
+  </div>
+  <div class="paper">
     <h2 id="school"></h2>
     <h3 id="title"></h3>
-    <h4 contenteditable="true">পরীক্ষার নাম: অর্ধবার্ষিক | সময়: ১ ঘণ্টা</h4>
-    <h4>মোট নম্বর: <span id="total">0</span></h4>
+    <p contenteditable="true">পরীক্ষার নাম: অর্ধবার্ষিক | সময়: ১ ঘণ্টা</p>
+    <p><b>মোট নম্বর: <span id="total">0</span></b></p>
     <div id="list" oninput="addMarks()"></div>
-        <div class="no-print">
+    <div class="no-print">
       <input type="text" id="own" placeholder="নিজের প্রশ্ন লিখুন">
-      <button class="btn" onclick="addOwn()">যোগ করুন</button>
+      <button class="btn" onclick="addOwn()">যোগ করুন</button><br>
+      <button class="btn" onclick="selectAll()">সব বাছাই করুন</button>
+      <button class="btn" onclick="window.print()">প্রিন্ট / PDF</button>
     </div>
-    <script>
-      function addOwn() {
-        const box = document.getElementById('own');
-        if (!box.value.trim()) return;
-        const row = document.createElement('label');
-        row.innerHTML = '<input type="checkbox" checked><span></span><input type="number" value="1" min="0">';
-        row.querySelector('span').textContent = box.value;
-        document.getElementById('list').appendChild(row);
-        box.value = '';
-        addMarks();
-      }
-    </script>
-        <button class="btn no-print" onclick="document.querySelectorAll('#list [type=checkbox]').forEach(c => c.checked = true); addMarks()">সব বাছাই করুন</button>
-    <button class="btn no-print" onclick="window.print()">প্রিন্ট / PDF</button>
-  </section>
+  </div>
+</section>
 
-  <footer>© 2026 Teachers Box</footer>
+<section id="how" class="no-print">
+  <h2>চার ধাপে প্রশ্নপত্র</h2>
+  <div class="grid">
+    <div class="card">🎯<br>শ্রেণি ও বিষয় বাছুন</div>
+    <div class="card">✅<br>প্রশ্নে টিক দিন</div>
+    <div class="card">✏️<br>নাম ও সময় লিখুন</div>
+    <div class="card">🖨️<br>প্রিন্ট বা PDF করুন</div>
+  </div>
+</section>
 
-  <script src="questions.js"></script>
-  <script>
-    function showQuestions() {
-      const cls = document.getElementById('cls').value;
-      const sub = document.getElementById('sub').value;
-      document.getElementById('title').textContent = cls + ' - ' + sub;
-           document.getElementById('list').innerHTML = (questions[cls + ' ' + sub] || questions[sub])
-        .map(q => '<label><input type="checkbox"><span>' + q + '</span><input type="number" value="1" min="0"></label>')
-        .join('');
-      addMarks();
-    }
+<section class="no-print">
+  <h2>কাদের জন্য</h2>
+  <div class="grid">
+    <div class="card"><h3>👩‍🏫 শিক্ষক</h3>ক্লাস টেস্ট</div>
+    <div class="card"><h3>🏫 স্কুল</h3>সাময়িক পরীক্ষা</div>
+    <div class="card"><h3>📚 কোচিং</h3>মডেল টেস্ট</div>
+  </div>
+</section>
 
-    function addMarks() {
-      let total = 0;
-      document.querySelectorAll('#list label').forEach(row => {
-        if (row.querySelector('[type=checkbox]').checked) {
-          total += Number(row.querySelector('[type=number]').value);
-        }
-      });
-      document.getElementById('total').textContent = total;
-    }
-  </script>
+<section class="no-print">
+  <h2>হাতে বানানো বনাম Teachers Box</h2>
+  <table>
+    <tr><th>কাজ</th><th>হাতে</th><th>Teachers Box</th></tr>
+    <tr><td>টাইপিং</td><td>করতে হয়</td><td>জমা প্রশ্নে লাগে না</td></tr>
+    <tr><td>নম্বর যোগ</td><td>নিজে হিসাব</td><td>স্বয়ংক্রিয়</td></tr>
+  </table>
+</section>
+
+<section id="price" class="no-print">
+  <h2>প্যাকেজ</h2>
+  <div class="grid">
+    <div class="card"><h3>ফ্রি</h3><h2>৳০</h2>প্রশ্ন বাছাই ও প্রিন্ট</div>
+    <div class="card"><h3>প্রো</h3><h2>শীঘ্রই</h2>আরও প্রশ্ন</div>
+  </div>
+</section>
+
+<section id="faq" class="no-print">
+  <h2>সাধারণ প্রশ্নোত্তর</h2>
+  <details><summary>লগইন লাগে?</summary>না, লগইন ছাড়াই ব্যবহার করা যায়।</details>
+  <details><summary>PDF করা যায়?</summary>হ্যাঁ, প্রিন্ট বাটনে চেপে Save as PDF বেছে নিন।</details>
+</section>
+
+<footer>© 2026 Teachers Box</footer>
+
+<script src="questions.js"></script>
+<script>
+  const el = id => document.getElementById(id);
+  const row = () => {
+    const r = document.createElement('label');
+    r.innerHTML = '<input type="checkbox"><span></span><input type="number" value="1" min="0">';
+    return r;
+  };
+  function add(text, checked) {
+    const r = row();
+    r.querySelector('span').textContent = text;
+    r.querySelector('input').checked = checked;
+    el('list').appendChild(r);
+  }
+  function pick(name) { el('cls').value = name; el('make').scrollIntoView(); }
+  function showQuestions() {
+    const cls = el('cls').value, sub = el('sub').value;
+    el('title').textContent = cls + ' - ' + sub;
+    el('list').innerHTML = '';
+    (questions[cls + ' ' + sub] || questions[sub] || []).forEach(q => add(q, false));
+    addMarks();
+  }
+  function addOwn() {
+    if (!el('own').value.trim()) return;
+    add(el('own').value, true);
+    el('own').value = '';
+    addMarks();
+  }
+  function selectAll() {
+    document.querySelectorAll('#list [type=checkbox]').forEach(c => c.checked = true);
+    addMarks();
+  }
+  function addMarks() {
+    let total = 0;
+    document.querySelectorAll('#list label').forEach(r => {
+      if (r.querySelector('input').checked) total += Number(r.querySelector('[type=number]').value);
+    });
+    el('total').textContent = total;
+  }
+</script>
+<script src="answers.js"></script>
 </body>
 </html>
