@@ -445,3 +445,47 @@ The Garden|Who takes care of a garden as a job?|A gardener`;
   s.addEventListener('change', toggle);
   toggle();
 })();
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'শারীরিক শিক্ষা ও স্বাস্থ্য', key = C + ' ' + S;
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  if (![...s.options].some(o => o.value === S)) s.add(new Option(S));
+
+  // প্রশ্ন | উত্তর | ব্যাখ্যা
+  const chapters = [
+    ['শরীরচর্চা ও সুস্থ জীবন', ['শরীরচর্চা কাকে বলে?|অঙ্গ-প্রত্যঙ্গের নিয়মিত নড়াচড়া|একে ব্যায়ামও বলে।', 'ক্লাস শুরুর আগে শিক্ষার্থীদের একত্র হওয়াকে কী বলে?|প্রাত্যহিক সমাবেশ|শৃঙ্খলা শেখায়।', 'সমাবেশের শুরুতে কী উত্তোলন করা হয়?|জাতীয় পতাকা|সবাই সম্মান প্রদর্শন করে।', 'নিয়মিত ব্যায়ামের একটি উপকার লেখো।|শরীর সুস্থ ও সবল থাকে|মনও ভালো থাকে।']],
+    ['স্কাউটিং ও গার্ল গাইডিং', ['স্কাউট আন্দোলনের প্রতিষ্ঠাতা কে?|লর্ড ব্যাডেন পাওয়েল|১৯০৭ সালে শুরু।', 'স্কাউটদের মূলমন্ত্র কী?|সদা প্রস্তুত|সবসময় সাহায্যে তৈরি থাকা।', 'মেয়েদের জন্য স্কাউটিংয়ের অনুরূপ সংগঠন কোনটি?|গার্ল গাইড|সেবা ও নেতৃত্ব শেখায়।', 'স্কাউটিং থেকে কী শেখা যায়?|শৃঙ্খলা, সেবা ও নেতৃত্ব|চরিত্র গঠনে সাহায্য করে।']],
+    ['স্বাস্থ্যবিজ্ঞান পরিচিতি ও স্বাস্থ্যসেবা', ['খাওয়ার আগে কী করা উচিত?|সাবান দিয়ে হাত ধোয়া|জীবাণু দূর হয়।', 'একটি পানিবাহিত রোগের নাম লেখো।|ডায়রিয়া|দূষিত পানি থেকে ছড়ায়।', 'দাঁত কখন ব্রাশ করা ভালো?|সকালে ও রাতে ঘুমানোর আগে|দাঁত ভালো থাকে।', 'প্রাথমিক চিকিৎসা কী?|চিকিৎসক পাওয়ার আগে দেওয়া তাৎক্ষণিক সাহায্য|ক্ষতি কমায়।']],
+    ['আমাদের জীবনে বয়ঃসন্ধিকাল', ['বয়ঃসন্ধিকাল কী?|শৈশব থেকে বড় হয়ে ওঠার পরিবর্তনের সময়|শরীর ও মনে পরিবর্তন আসে।', 'বয়ঃসন্ধিকালে একটি সাধারণ শারীরিক পরিবর্তন লেখো।|উচ্চতা দ্রুত বাড়ে|এটি স্বাভাবিক।', 'এ সময় কোনো চিন্তা হলে কার সাথে কথা বলা উচিত?|বাবা-মা, শিক্ষক বা চিকিৎসক|বিশ্বস্ত বড়রা সাহায্য করতে পারেন।', 'এ সময় পরিচ্ছন্নতার একটি অভ্যাস লেখো।|প্রতিদিন গোসল করা|শরীর পরিষ্কার ও সুস্থ থাকে।']],
+    ['জীবনের জন্য খেলাধুলা', ['ফুটবলে প্রতি দলে কয়জন খেলোয়াড় থাকে?|১১ জন|গোলরক্ষকসহ।', 'ক্রিকেটে প্রতি দলে কয়জন খেলোয়াড় থাকে?|১১ জন|মাঠে একদল ফিল্ডিং করে।', 'বাংলাদেশের জাতীয় খেলা কী?|কাবাডি|গ্রামেও খুব জনপ্রিয়।', 'খেলাধুলার একটি উপকার লেখো।|শরীর ভালো থাকে ও দলগত কাজ শেখা যায়|আনন্দও পাওয়া যায়।']]
+  ];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:#1f2340;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
+
+  chapters.forEach(([name, list], i) => {
+    const b = document.createElement('button');
+    b.style.cssText = 'min-height:110px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:' + (i < 3 ? '#4f46e5' : '#7c3aed');
+    b.textContent = (i + 1).toLocaleString('bn-BD') + '. ' + name;
+    b.onclick = () => {
+      const old = questions[key];
+      questions[key] = list.map(line => {
+        const [q, a, why] = line.split('|');
+        if (typeof explain !== 'undefined') explain[q] = [a, why];
+        return q;
+      });
+      c.value = C;
+      s.value = S;
+      showQuestions();
+      questions[key] = old;
+      document.getElementById('title').textContent = C + ' ' + S + ': ' + name;
+    };
+    wrap.appendChild(b);
+  });
+
+  const toggle = () => wrap.style.display = c.value === C && s.value === S ? 'grid' : 'none';
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  toggle();
+})();
