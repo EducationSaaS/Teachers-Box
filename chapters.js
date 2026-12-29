@@ -249,3 +249,71 @@
   s.addEventListener('change', toggle);
   toggle();
 })();
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'ইংরেজি', key = C + ' ' + S;
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  if (![...s.options].some(o => o.value === S)) { const o = new Option('English For Today', S); s.add(o); }
+
+  // lesson | question | answer
+  const data = `Going to a New School|How did Tarun go to school on his first day?|In a rickshaw
+Congratulations! Well Done!|What do we say on hearing good news?|Congratulations!
+At a Railway Station|Where was Sajjad going?|To Dhaka
+Where are You From?|Answer: Where are you from?|I am from Bangladesh.
+Thanks for Your Work|What do we say when someone helps us?|Thank you.
+It Smells Good!|Which sense do we use to smell?|The sense of smell, with our nose
+Holding Hands|Write the past tense of "hold".|held
+Grocery Shopping|Fill in the blank: How ___ is a kilo of rice?|much
+Health is Wealth|Write the adjective form of "health".|healthy
+Remedies: Modern and Traditional|What is the opposite of "modern"?|traditional
+Are You Listening?-1|Write the -ing form of "listen".|listening
+An Unseen Beauty of Bangladesh|What is the opposite of "unseen"?|seen
+Our Pride|Write the adjective form of "pride".|proud
+The Lion's Mane|What is a young lion called?|A cub
+An Old People's Home|What is the plural of "person"?|people
+Boats Sail on the Rivers|Fill in the blank: Boats sail ___ the rivers.|on
+Are You Listening?-2|Write the past tense of "hear".|heard
+Make Your Snacks|Write one example of a healthy snack.|Fruit
+Stop, Look and Listen|What should you do before crossing a road?|Stop, look and listen.
+Hason Raja: The Mystic Bard of Bangladesh|What does "bard" mean?|A poet
+Wonders of the World-1|What is the plural of "wonder"?|wonders
+Wonders of the World-2|In which country is the Taj Mahal?|India
+We Live in a Global Village|What is the noun form of "global"?|globe
+Our Wage Earners|What does "wage" mean?|Money paid for work
+The Concert for Bangladesh|In which year was the Concert for Bangladesh held?|1971
+Buying Clothes|Fill in the blank: Can I try this shirt ___?|on
+Andre|Write a sentence with the word "friend".|Rina is my friend.
+Are You Listening?-3|What is the opposite of "loud"?|quiet
+Taking a Test|Write the past tense of "take".|took
+What Should We do?|Fill in the blank: We ___ keep our school clean.|should
+Too Much or Too Little Water|What do we call a long time without rain?|A drought
+An Invitation for Robin|Write the verb form of "invitation".|invite
+The Garden|Who takes care of a garden as a job?|A gardener`;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:#1f2340;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
+
+  data.split('\n').forEach((line, i) => {
+    const [name, q, a] = line.split('|');
+    const b = document.createElement('button');
+    b.style.cssText = 'min-height:100px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:' + (i < 17 ? '#4f46e5' : '#7c3aed');
+    b.textContent = 'Lesson ' + (i + 1) + ': ' + name;
+    b.onclick = () => {
+      const old = questions[key];
+      if (typeof explain !== 'undefined') explain[q] = [a, i < 3 ? 'বইয়ের Lesson ' + (i + 1) + ' অনুযায়ী।' : 'সাধারণ ইংরেজি অনুশীলন।'];
+      questions[key] = [q];
+      c.value = C;
+      s.value = S;
+      showQuestions();
+      questions[key] = old;
+      document.getElementById('title').textContent = 'Class Six English For Today: ' + name;
+    };
+    wrap.appendChild(b);
+  });
+
+  const toggle = () => wrap.style.display = c.value === C && s.value === S ? 'grid' : 'none';
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  toggle();
+})();
