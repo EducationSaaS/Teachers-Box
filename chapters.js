@@ -532,3 +532,48 @@ The Garden|Who takes care of a garden as a job?|A gardener`;
   s.addEventListener('change', toggle);
   toggle();
 })();
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'কৃষিশিক্ষা', key = C + ' ' + S;
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  if (![...s.options].some(o => o.value === S)) s.add(new Option(S));
+
+  // প্রশ্ন | উত্তর | ব্যাখ্যা
+  const chapters = [
+    ['আমাদের জীবনে কৃষি', ['মানুষের মৌলিক চাহিদাগুলো কী কী?|খাদ্য, বস্ত্র, বাসস্থান, চিকিৎসা ও শিক্ষা|কৃষি এর অনেকগুলো মেটাতে সাহায্য করে।', 'দুটি মাঠ ফসলের নাম লেখো।|ধান ও পাট|বড় জমিতে চাষ হয়।', 'বাংলাদেশের একটি প্রধান অর্থকরী ফসল কী?|পাট|একে সোনালি আঁশ বলা হয়।', 'প্রাণিজ আমিষের দুটি উৎস লেখো।|মাছ ও ডিম|দেহ গঠনে লাগে।']],
+    ['কৃষি প্রযুক্তি ও যন্ত্রপাতি', ['জমি চাষের একটি আধুনিক যন্ত্রের নাম লেখো।|পাওয়ার টিলার|কম সময়ে চাষ করা যায়।', 'জমিতে কৃত্রিমভাবে পানি দেওয়াকে কী বলে?|সেচ|ফসলের পানির চাহিদা মেটায়।', 'ফসল কাটার একটি হাতিয়ারের নাম লেখো।|কাস্তে|ধান, গম কাটতে লাগে।', 'কৃষি প্রযুক্তি ব্যবহারের একটি উপকার লেখো।|সময় ও শ্রম বাঁচে|উৎপাদনও বাড়তে পারে।']],
+    ['কৃষি উপকরণ', ['ফসল উৎপাদনের দুটি উপকরণের নাম লেখো।|বীজ ও সার|চাষের জন্য প্রয়োজন।', 'একটি জৈব সারের নাম লেখো।|গোবর সার|মাটির উর্বরতা বাড়ায়।', 'ইউরিয়া সার প্রধানত কোন পুষ্টি দেয়?|নাইট্রোজেন|পাতা সবুজ ও সতেজ রাখে।', 'ভালো বীজের একটি বৈশিষ্ট্য লেখো।|পুষ্ট ও রোগমুক্ত|ভালো চারা গজায়।']],
+    ['কৃষি ও জলবায়ু', ['আবহাওয়া ও জলবায়ুর পার্থক্য কী?|আবহাওয়া অল্প সময়ের, জলবায়ু বহু বছরের গড় অবস্থা|সময়ের ব্যবধানে পার্থক্য।', 'বাংলাদেশে বর্ষাকালে কোন ধান চাষ হয়?|আমন|বৃষ্টির পানি কাজে লাগে।', 'গ্রীষ্ম ও বর্ষার ফসল যে মৌসুমে চাষ হয় তাকে কী বলে?|খরিপ মৌসুম|শীতের মৌসুম রবি।', 'ফসলের ক্ষতি করে এমন দুটি দুর্যোগ লেখো।|বন্যা ও খরা|অতিরিক্ত বা কম পানি ক্ষতি করে।']],
+    ['কৃষিজ উৎপাদন', ['হাঁস-মুরগি থেকে কী পাই?|ডিম ও মাংস|আমিষের উৎস।', 'বাংলাদেশের জাতীয় মাছ কী?|ইলিশ|স্বাদ ও অর্থনীতিতে গুরুত্বপূর্ণ।', 'দুটি শীতকালীন সবজির নাম লেখো।|ফুলকপি ও বাঁধাকপি|শীতে ভালো জন্মে।', 'গবাদিপশু থেকে পাওয়া দুটি জিনিস লেখো।|দুধ ও মাংস|চামড়াও পাওয়া যায়।']],
+    ['বনায়ন', ['বনায়ন কী?|পরিকল্পিতভাবে গাছ লাগিয়ে বন তৈরি|পরিবেশ রক্ষা করে।', 'বাংলাদেশের বড় ম্যানগ্রোভ বন কোনটি?|সুন্দরবন|উপকূলকে রক্ষা করে।', 'গাছ লাগানোর উপযুক্ত সময় কখন?|বর্ষাকাল|মাটিতে যথেষ্ট পানি থাকে।', 'দুটি কাঠের গাছের নাম লেখো।|সেগুন ও মেহগনি|আসবাব তৈরিতে লাগে।']]
+  ];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:#1f2340;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
+
+  chapters.forEach(([name, list], i) => {
+    const b = document.createElement('button');
+    b.style.cssText = 'min-height:110px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:' + (i < 3 ? '#4f46e5' : '#7c3aed');
+    b.textContent = (i + 1).toLocaleString('bn-BD') + '. ' + name;
+    b.onclick = () => {
+      const old = questions[key];
+      questions[key] = list.map(line => {
+        const [q, a, why] = line.split('|');
+        if (typeof explain !== 'undefined') explain[q] = [a, why];
+        return q;
+      });
+      c.value = C;
+      s.value = S;
+      showQuestions();
+      questions[key] = old;
+      document.getElementById('title').textContent = C + ' ' + S + ': ' + name;
+    };
+    wrap.appendChild(b);
+  });
+
+  const toggle = () => wrap.style.display = c.value === C && s.value === S ? 'grid' : 'none';
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  toggle();
+})();
