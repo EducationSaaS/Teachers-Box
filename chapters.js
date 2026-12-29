@@ -489,3 +489,46 @@ The Garden|Who takes care of a garden as a job?|A gardener`;
   s.addEventListener('change', toggle);
   toggle();
 })();
+
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'কর্ম ও জীবনমুখী শিক্ষা', key = C + ' ' + S;
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  if (![...s.options].some(o => o.value === S)) s.add(new Option(S));
+
+  // প্রশ্ন | উত্তর | ব্যাখ্যা
+  const chapters = [
+    ['কর্মেই আনন্দ', ['আত্মমর্যাদা কী?|নিজেকে সম্মান করা|নিজের মূল্য বোঝা।', 'নিজের কাজ নিজে করলে কী বাড়ে?|আত্মবিশ্বাস ও আত্মমর্যাদা|অন্যের ওপর নির্ভরতা কমে।', 'শরীর খাটিয়ে করা কাজকে কী বলে?|কায়িক শ্রম|যেমন: ঘর ঝাড়ু দেওয়া।', 'চিন্তা ও বুদ্ধি খাটিয়ে করা কাজকে কী বলে?|মেধাশ্রম|যেমন: অঙ্ক করা, লেখা।', 'নতুন কিছু ভাবা ও তৈরি করার ক্ষমতাকে কী বলে?|সৃজনশীলতা|নতুন ধারণা থেকে আসে।']],
+    ['আমাদের প্রয়োজনীয় কাজ', ['ঘরের দুটি প্রয়োজনীয় কাজ লেখো।|ঘর গোছানো ও কাপড় ভাঁজ করা|নিজেই করা যায়।', 'ঘরের কাজ কার করা উচিত?|পরিবারের সবার|ছেলে-মেয়ে সবাই অংশ নেবে।', 'স্কুলে শিক্ষার্থীরা করতে পারে এমন একটি কাজ লেখো।|শ্রেণিকক্ষ পরিষ্কার রাখা|পরিবেশ সুন্দর থাকে।', 'ময়লা কোথায় ফেলা উচিত?|নির্দিষ্ট ডাস্টবিনে|পরিবেশ পরিষ্কার থাকে।', 'কোনো কাজকে ছোট মনে করা উচিত কি?|না|সব সৎ কাজই সম্মানের।']],
+    ['শিক্ষায় সাফল্য', ['পড়ালেখায় সাফল্যের একটি উপায় লেখো।|নিয়মিত পড়া|অল্প অল্প করে শেখা হয়।', 'পড়ার রুটিন কেন দরকার?|সময় ঠিকভাবে কাজে লাগাতে|সব বিষয়ে সময় দেওয়া যায়।', 'না বুঝলে কী করা উচিত?|শিক্ষক বা অন্যকে জিজ্ঞেস করা|প্রশ্ন করলে শেখা সহজ হয়।', 'পড়ায় মনোযোগের একটি উপায় লেখো।|শান্ত জায়গায় পড়া|বিঘ্ন কম হয়।', 'ভুল থেকে কী করা উচিত?|শিক্ষা নিয়ে আবার চেষ্টা করা|এতে উন্নতি হয়।']]
+  ];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:#1f2340;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
+
+  chapters.forEach(([name, list], i) => {
+    const b = document.createElement('button');
+    b.style.cssText = 'min-height:110px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:#4f46e5';
+    b.textContent = (i + 1).toLocaleString('bn-BD') + '. ' + name;
+    b.onclick = () => {
+      const old = questions[key];
+      questions[key] = list.map(line => {
+        const [q, a, why] = line.split('|');
+        if (typeof explain !== 'undefined') explain[q] = [a, why];
+        return q;
+      });
+      c.value = C;
+      s.value = S;
+      showQuestions();
+      questions[key] = old;
+      document.getElementById('title').textContent = C + ' ' + S + ': ' + name;
+    };
+    wrap.appendChild(b);
+  });
+
+  const toggle = () => wrap.style.display = c.value === C && s.value === S ? 'grid' : 'none';
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  toggle();
+})();
