@@ -200,3 +200,52 @@
   s.addEventListener('change', toggle);
   toggle();
 })();
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'English Grammar and Composition', key = C + ' ' + S;
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  if (![...s.options].some(o => o.value === S)) s.add(new Option(S));
+
+  // question | answer | explanation
+  const units = [
+    ['Parts of Speech', ['How many parts of speech are there in English?|8|The book lists eight.', 'What is the plural of "child"?|children|It is an irregular plural.', 'Is "money" countable or uncountable?|Uncountable|We say "much money".']],
+    ['The Tenses', ['Fill in the blank: She ___ to school every day. (go)|goes|Third person singular takes "es".', 'Write the past tense of "write".|wrote|It is an irregular verb.', 'Fill in the blank: They ___ playing now.|are|Present continuous.']],
+    ['Articles: a, an, the', ['Fill in the blank: I ate ___ apple.|an|"Apple" begins with a vowel sound.', 'Fill in the blank: ___ sun rises in the east.|The|There is only one sun.', 'Fill in the blank: He is ___ honest man.|an|The "h" is silent.']],
+    ['Possessives', ['Fill in the blank: This is ___ book. (I)|my|Possessive adjective.', 'Make it possessive: the bag of Rina|Rina’s bag|Add an apostrophe and s.', 'Fill in the blank: This pen is ___. (we)|ours|Possessive pronoun.']],
+    ['The -ing Form of Verbs', ['Write the -ing form of "run".|running|The final consonant is doubled.', 'Write the -ing form of "make".|making|The silent "e" is dropped.', 'Identify the gerund: Swimming is a good exercise.|Swimming|It works as a noun.']],
+    ['Sentences', ['Which kind of sentence is "Open the door."?|Imperative|It gives an order.', 'Make it negative: He is a doctor.|He is not a doctor.|Add "not" after "is".', 'Make it interrogative: You like tea.|Do you like tea?|Use "do" in a question.']],
+    ['Introductory There and It', ['Fill in the blank: ___ is a book on the table.|There|It shows that something exists.', 'Fill in the blank: ___ is raining.|It|"It" is used for weather.', 'Fill in the blank: There ___ many students in the class.|are|The subject is plural.']],
+    ['Punctuation and Capitalisation', ['Correct it: i live in dhaka.|I live in Dhaka.|"I" and place names take capitals.', 'Which mark ends a question?|Question mark (?)|It shows a question.', 'Punctuate: what is your name|What is your name?|Capital letter and question mark.']],
+    ['Letters and E-mails', ['What is written in the subject line of an e-mail?|The topic of the e-mail|It tells the reader what it is about.', 'Write a suitable closing for a letter to a friend.|Yours ever|It is friendly.', 'Who do you write to for leave of absence from school?|The Headmaster or Headmistress|It is a formal application.']],
+    ['Writing Paragraphs', ['How many main ideas should a paragraph have?|One|It keeps the writing focused.', 'What is the first sentence that states the main idea called?|Topic sentence|It introduces the paragraph.', 'Write three sentences about your school.|Sample: My school is big. It has a playground. I love my school.|Any correct sentences are acceptable.']]
+  ];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:#1f2340;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
+
+  units.forEach(([name, list], i) => {
+    const b = document.createElement('button');
+    b.style.cssText = 'min-height:110px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:' + (i < 8 ? '#4f46e5' : '#7c3aed');
+    b.textContent = 'Unit ' + (i + 1) + ': ' + name;
+    b.onclick = () => {
+      const old = questions[key];
+      questions[key] = list.map(line => {
+        const [q, a, why] = line.split('|');
+        if (typeof explain !== 'undefined') explain[q] = [a, why];
+        return q;
+      });
+      c.value = C;
+      s.value = S;
+      showQuestions();
+      questions[key] = old;
+      document.getElementById('title').textContent = 'Class Six ' + S + ': ' + name;
+    };
+    wrap.appendChild(b);
+  });
+
+  const toggle = () => wrap.style.display = c.value === C && s.value === S ? 'grid' : 'none';
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  toggle();
+})();
