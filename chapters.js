@@ -317,3 +317,47 @@ The Garden|Who takes care of a garden as a job?|A gardener`;
   s.addEventListener('change', toggle);
   toggle();
 })();
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'তথ্য ও যোগাযোগ প্রযুক্তি', key = C + ' ' + S;
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  if (![...s.options].some(o => o.value === S)) s.add(new Option(S));
+
+  // প্রশ্ন | উত্তর | ব্যাখ্যা
+  const chapters = [
+    ['তথ্য ও যোগাযোগ প্রযুক্তি পরিচিতি', ['ICT এর পূর্ণরূপ কী?|Information and Communication Technology|বাংলায় তথ্য ও যোগাযোগ প্রযুক্তি।', 'দূরের খবর জানার দুটি মাধ্যম লেখো।|রেডিও ও টেলিভিশন|এগুলো তথ্য প্রচার করে।', 'SMS এর পূর্ণরূপ কী?|Short Message Service|মোবাইলে ছোট বার্তা পাঠানোর সেবা।', 'পৃথিবীকে “বিশ্বগ্রাম” বলা হয় কেন?|যোগাযোগ প্রযুক্তিতে সবাই কাছাকাছি এসেছে|মুহূর্তেই দূরে যোগাযোগ করা যায়।', 'ENIAC কী?|প্রথম দিকের একটি বড় ইলেকট্রনিক কম্পিউটার|এটি আকারে ঘরজোড়া ছিল।']],
+    ['সংশ্লিষ্ট যন্ত্রপাতি', ['দুটি ইনপুট যন্ত্রের নাম লেখো।|কিবোর্ড ও মাউস|এগুলো দিয়ে তথ্য দেওয়া হয়।', 'দুটি আউটপুট যন্ত্রের নাম লেখো।|মনিটর ও প্রিন্টার|এগুলো ফল দেখায়।', 'CPU এর পূর্ণরূপ কী?|Central Processing Unit|এটি প্রক্রিয়াকরণের কাজ করে।', 'তথ্য জমা রাখার দুটি যন্ত্রের নাম লেখো।|হার্ডডিস্ক ও পেনড্রাইভ|এগুলো স্টোরেজ যন্ত্র।', 'কম্পিউটারের অস্থায়ী স্মৃতিকে কী বলে?|RAM|বিদ্যুৎ বন্ধ হলে এর তথ্য মুছে যায়।']],
+    ['নিরাপদ ব্যবহার', ['পাসওয়ার্ড কেন ব্যবহার করা হয়?|তথ্য সুরক্ষিত রাখতে|অন্যরা সহজে ঢুকতে পারে না।', 'শক্ত পাসওয়ার্ডে কী কী থাকা ভালো?|অক্ষর, সংখ্যা ও চিহ্ন|অনুমান করা কঠিন হয়।', 'কম্পিউটার ভাইরাস কী?|ক্ষতিকর প্রোগ্রাম|এটি ফাইলের ক্ষতি করতে পারে।', 'ভাইরাস থেকে রক্ষা পেতে কী ব্যবহার করা হয়?|অ্যান্টিভাইরাস|এটি ভাইরাস খুঁজে সরায়।', 'অনেকক্ষণ স্ক্রিন দেখলে কী করা উচিত?|মাঝে মাঝে বিরতি নেওয়া|চোখ বিশ্রাম পায়।']],
+    ['ওয়ার্ড প্রসেসিং', ['ওয়ার্ড প্রসেসিং কী?|কম্পিউটারে লেখা তৈরি ও সাজানো|লেখা সহজে সংশোধন করা যায়।', 'একটি ওয়ার্ড প্রসেসরের নাম লেখো।|Microsoft Word|লেখালেখির জনপ্রিয় সফটওয়্যার।', 'ফাইল সেভ করার শর্টকাট কী?|Ctrl + S|কাজ জমা থাকে।', 'কপি ও পেস্টের শর্টকাট কী কী?|Ctrl + C ও Ctrl + V|একই লেখা আবার বসানো যায়।', 'লেখা মোটা করার শর্টকাট কী?|Ctrl + B|B মানে Bold।']],
+    ['ইন্টারনেট পরিচিতি', ['ইন্টারনেট কী?|বিশ্বজুড়ে যুক্ত কম্পিউটার নেটওয়ার্ক|এতে তথ্য আদান-প্রদান হয়।', 'WWW এর পূর্ণরূপ কী?|World Wide Web|ওয়েব পেজের সংগ্রহ।', 'দুটি ওয়েব ব্রাউজারের নাম লেখো।|Chrome ও Firefox|ওয়েবসাইট দেখতে লাগে।', 'দুটি সার্চ ইঞ্জিনের নাম লেখো।|Google ও Bing|তথ্য খুঁজতে ব্যবহার হয়।', 'ই-মেইল কী?|ইন্টারনেটে পাঠানো ডিজিটাল চিঠি|দ্রুত পৌঁছে যায়।']]
+  ];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:#1f2340;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
+
+  chapters.forEach(([name, list], i) => {
+    const b = document.createElement('button');
+    b.style.cssText = 'min-height:110px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:' + (i < 3 ? '#4f46e5' : '#7c3aed');
+    b.textContent = (i + 1).toLocaleString('bn-BD') + '. ' + name;
+    b.onclick = () => {
+      const old = questions[key];
+      questions[key] = list.map(line => {
+        const [q, a, why] = line.split('|');
+        if (typeof explain !== 'undefined') explain[q] = [a, why];
+        return q;
+      });
+      c.value = C;
+      s.value = S;
+      showQuestions();
+      questions[key] = old;
+      document.getElementById('title').textContent = C + ' ' + S + ': ' + name;
+    };
+    wrap.appendChild(b);
+  });
+
+  const toggle = () => wrap.style.display = c.value === C && s.value === S ? 'grid' : 'none';
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  toggle();
+})();
