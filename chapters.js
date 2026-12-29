@@ -96,3 +96,48 @@
   const s = document.getElementById('sub');
   if (![...s.options].some(o => o.value === name)) s.add(new Option(name));
 });
+(function () {
+  const C = 'ষষ্ঠ শ্রেণি', S = 'আনন্দপাঠ', key = C + ' ' + S;
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  if (![...s.options].some(o => o.value === S)) s.add(new Option(S));
+
+  const lessons = [['সাত ভাই চম্পা','দক্ষিণারঞ্জন মিত্র মজুমদার'],['আলাউদ্দিনের চেরাগ','হুমায়ূন আহমেদ'],['আষাঢ়ের এক রাতে','হালিমা খাতুন'],['মামার বিয়ের বরযাত্রী','খান মোহাম্মদ ফারাবী'],['আদুভাই','আবুল মনসুর আহমদ'],['হলুদ টিয়া সাদা টিয়া','মাউচিং (বাংলা-রূপ)'],['একটি সুখী গাছের গল্প','শেল সিলভারস্টাইন'],['অতিথি','হোমার'],['অমল ও দইওয়ালা','রবীন্দ্রনাথ ঠাকুর'],['বিলাতের প্রকৃতি','মুহম্মদ আবদুল হাই']];
+
+  const story = [
+    ['রাজার কয়জন রানি ছিল?','৭ জন','গল্পের শুরুতে সাত রানির কথা আছে।'],
+    ['রাজা কোন রানিকে সবচেয়ে বেশি ভালোবাসতেন?','ছোটরানি','তিনি খুব শান্ত ছিলেন।'],
+    ['ছোটরানির কয়টি ছেলে ও কয়টি মেয়ে হয়েছিল?','৭টি ছেলে ও ১টি মেয়ে','তাদের নিয়েই গল্পের মূল ঘটনা।'],
+    ['বড় রানিরা শিশুদের কোথায় পুঁতে রেখেছিল?','পাঁশগাদায়','হিংসা থেকে তারা এ কাজ করে।'],
+    ['ফুল আনতে গিয়ে প্রথমে কে অবাক হয়?','মালী','ফুলেরা কথা বলছিল।']
+  ];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'no-print';
+  wrap.style.cssText = 'grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;background:#1f2340;padding:16px;border-radius:18px;margin:16px 0';
+  document.getElementById('school').before(wrap);
+
+  lessons.forEach(([name, writer], i) => {
+    const b = document.createElement('button');
+    b.style.cssText = 'min-height:110px;padding:10px;border:0;border-radius:10px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:' + (i < 5 ? '#4f46e5' : '#7c3aed');
+    b.textContent = (i + 1).toLocaleString('bn-BD') + '. ' + name;
+    b.onclick = () => {
+      const list = i === 0 ? story : [['“' + name + '” পাঠটির সূচিপত্রে কার নাম আছে?', writer, 'আনন্দপাঠের সূচিপত্র অনুযায়ী।']];
+      const old = questions[key];
+      questions[key] = list.map(([q, a, why]) => {
+        if (typeof explain !== 'undefined') explain[q] = [a, why];
+        return q;
+      });
+      c.value = C;
+      s.value = S;
+      showQuestions();
+      questions[key] = old;
+      document.getElementById('title').textContent = C + ' ' + S + ': ' + name;
+    };
+    wrap.appendChild(b);
+  });
+
+  const toggle = () => wrap.style.display = c.value === C && s.value === S ? 'grid' : 'none';
+  c.addEventListener('change', toggle);
+  s.addEventListener('change', toggle);
+  toggle();
+})();
