@@ -603,3 +603,31 @@ The Garden|Who takes care of a garden as a job?|A gardener`;
   s.addEventListener('focus', rename);
   rename();
 })();
+(function () {
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  const junior = first => [['বাংলা', first], ['আনন্দপাঠ'], ['বাংলা ব্যাকরণ ও নির্মিতি'], ['ইংরেজি', 'English For Today'], ['English Grammar and Composition'], ['গণিত'], ['তথ্য ও যোগাযোগ প্রযুক্তি'], ['বাংলাদেশ ও বিশ্বপরিচয়'], ['বিজ্ঞান'], ['শারীরিক শিক্ষা ও স্বাস্থ্য'], ['কর্ম ও জীবনমুখী শিক্ষা'], ['কৃষিশিক্ষা'], ['গার্হস্থ্য বিজ্ঞান'], ['চারু ও কারুকলা'], ['ইসলাম ও নৈতিক শিক্ষা', 'ইসলাম শিক্ষা']];
+  const senior = [['বাংলা'], ['বাংলা সহপাঠ'], ['বাংলা ব্যাকরণ ও নির্মিতি'], ['ইংরেজি', 'English For Today'], ['English Grammar and Composition'], ['গণিত'], ['উচ্চতর গণিত'], ['তথ্য ও যোগাযোগ প্রযুক্তি'], ['বিজ্ঞান'], ['পদার্থবিজ্ঞান'], ['রসায়ন'], ['জীববিজ্ঞান'], ['বাংলাদেশ ও বিশ্বপরিচয়'], ['হিসাববিজ্ঞান'], ['ফিন্যান্স ও ব্যাংকিং'], ['ব্যবসায় উদ্যোগ'], ['ভূগোল ও পরিবেশ'], ['বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা'], ['পৌরনীতি ও নাগরিকতা'], ['অর্থনীতি'], ['কৃষিশিক্ষা'], ['গার্হস্থ্য বিজ্ঞান'], ['ইসলাম ও নৈতিক শিক্ষা', 'ইসলাম শিক্ষা']];
+  const byClass = {
+    'ষষ্ঠ শ্রেণি': junior('চারুপাঠ'),
+    'সপ্তম শ্রেণি': junior('সপ্তবর্ণা'),
+    'অষ্টম শ্রেণি': junior('সাহিত্য-কণিকা'),
+    'নবম-দশম শ্রেণি': senior
+  };
+
+  function apply() {
+    const list = byClass[c.value];
+    if (!list) return;
+    const old = s.value;
+    s.innerHTML = '';
+    list.forEach(([value, text]) => s.add(new Option(text || value, value)));
+    if (list.some(([value]) => value === old)) s.value = old;
+    document.getElementById('list').innerHTML = '';
+    document.getElementById('title').textContent = '';
+    addMarks();
+    s.dispatchEvent(new Event('change'));
+  }
+  c.addEventListener('change', apply);
+  const oldPick = window.pick;
+  window.pick = name => { oldPick(name); apply(); };
+  apply();
+})();
