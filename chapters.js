@@ -577,3 +577,19 @@ The Garden|Who takes care of a garden as a job?|A gardener`;
   s.addEventListener('change', toggle);
   toggle();
 })();
+(function () {
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  const books = [['বাংলা','চারুপাঠ'], ['আনন্দপাঠ'], ['বাংলা ব্যাকরণ ও নির্মিতি'], ['ইংরেজি','English For Today'], ['English Grammar and Composition'], ['গণিত'], ['তথ্য ও যোগাযোগ প্রযুক্তি'], ['বাংলাদেশ ও বিশ্বপরিচয়'], ['বিজ্ঞান'], ['শারীরিক শিক্ষা ও স্বাস্থ্য'], ['কর্ম ও জীবনমুখী শিক্ষা'], ['কৃষিশিক্ষা'], ['গার্হস্থ্য বিজ্ঞান'], ['চারু ও কারুকলা'], ['ইসলাম ও নৈতিক শিক্ষা','ইসলাম শিক্ষা']];
+
+  books.forEach(([value, text]) => {
+    if (![...s.options].some(o => o.value === value)) s.add(new Option(text || value, value));
+  });
+
+  function rename() {
+    const o = [...s.options].find(x => x.value === 'বাংলা');
+    o.textContent = c.value === 'সপ্তম শ্রেণি' ? 'সপ্তবর্ণা' : c.value === 'ষষ্ঠ শ্রেণি' ? 'চারুপাঠ' : 'বাংলা';
+  }
+  c.addEventListener('change', rename);
+  s.addEventListener('focus', rename);
+  rename();
+})();
