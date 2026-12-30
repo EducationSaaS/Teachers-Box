@@ -593,3 +593,13 @@ The Garden|Who takes care of a garden as a job?|A gardener`;
   s.addEventListener('focus', rename);
   rename();
 })();
+(function () {
+  const c = document.getElementById('cls'), s = document.getElementById('sub');
+  function rename() {
+    if (c.value !== 'অষ্টম শ্রেণি') return;
+    [...s.options].find(o => o.value === 'বাংলা').textContent = 'সাহিত্য-কণিকা';
+  }
+  c.addEventListener('change', rename);
+  s.addEventListener('focus', rename);
+  rename();
+})();
